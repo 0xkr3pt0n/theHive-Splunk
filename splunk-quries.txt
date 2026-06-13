@@ -1,0 +1,13 @@
+
+#query for failed SSH login
+
+source="/var/log/auth.log" sourcetype="syslog" host="academy" sshd
+| search "Failed password" OR "authentication failure" OR "Connection closed by invalid user"
+| rex "rhost=(?<src_ip>\S+)"
+| rex "invalid user (?<username>\S+)"
+| rex "for invalid user (?<username>\S+)"
+| rex "for user (?<username>\S+)"
+| table _time, username, src_ip, host, _raw
+| sort - _time
+
+
